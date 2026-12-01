@@ -13,9 +13,7 @@ import {
   PullPolicy,
   TestContainers
 } from 'testcontainers'
-const nodeCmd = process.env.GITHUB_RUN_ID
-  ? '/usr/local/bin/node'
-  : process.execPath
+const nodeCmd = process.execPath
 const AUTH_PORT = 8080
 let apiHost, apiPort
 let net

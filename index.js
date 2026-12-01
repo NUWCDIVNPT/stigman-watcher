@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { logger, getSymbol } from './lib/logger.js'
+import { logger } from './lib/logger.js'
 import { options, configValid }  from './lib/args.js'
 import * as CONSTANTS from './lib/consts.js'
 const component = 'index'
@@ -88,13 +88,13 @@ function setupAlarmHandlers() {
 function logError(e) {
   const errorObj = {
     component: e.component || 'index',
-    message: e.message,
+    message: e.message || e.code,
   }
   if (e.request) {
     errorObj.request = {
       method: e.request.options?.method,
       url: e.request.requestUrl,
-      body: getSymbol(e.request, 'body')
+      body: e.request.options?.body
     }
   }
   if (e.response) {
