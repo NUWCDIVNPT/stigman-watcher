@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { logger } from './lib/logger.js'
+import { logger, redactUrl } from './lib/logger.js'
 import { options, configValid }  from './lib/args.js'
 import * as CONSTANTS from './lib/consts.js'
 const component = 'index'
@@ -93,7 +93,7 @@ function logError(e) {
   if (e.request) {
     errorObj.request = {
       method: e.request.options?.method,
-      url: e.request.requestUrl,
+      url: redactUrl(e.request.requestUrl),
       body: e.request.options?.body
     }
   }

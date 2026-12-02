@@ -36,6 +36,7 @@ jobs:
         run: ./build.sh
 
       - name: Smoke test Linux binary with API offline
+        timeout-minutes: 10
         run: |
           # In a bare container, the static binary must raise the offline alarm, retry, and shut down
           output=$(docker run --rm -v "$PWD/bin":/w:ro -e WATCHER_CLIENT_SECRET=x busybox \
