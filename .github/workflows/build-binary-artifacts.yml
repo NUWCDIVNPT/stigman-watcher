@@ -10,6 +10,9 @@ on:
       - "lib/**"
       - "index.js"
       - "build.sh"
+      - "pkg.config.json"
+      - "package.json"
+      - "package-lock.json"
       - "nuwcdivnpt-bot.gpg.asc"
       - ".github/workflows/build-binary-artifacts.yml"
 jobs:

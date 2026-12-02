@@ -20,7 +20,6 @@
   },
   "dependencies": {
     "@nuwcdivnpt/stig-manager-client-modules": "^1.6.9",
-    "atob": "^2.1.2",
     "better-queue": "^3.8.10",
     "chokidar": "^3.5.1",
     "commander": "^7.2.0",
@@ -36,7 +35,7 @@
   "overrides": {
     "serialize-javascript": "^7.1.4",
     "diff": "^8.0.3",
-    "uuid": "^11.1.1",
+    "uuid": "^14.0.0",
     "minimatch": "^11.0.1",
     "glob": "^14.0.2",
     "tar": "7.5.21"
