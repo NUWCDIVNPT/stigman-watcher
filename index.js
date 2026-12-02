@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { logger } from './lib/logger.js'
+import { logger, serializeError } from './lib/logger.js'
 import { options, configValid }  from './lib/args.js'
 import * as CONSTANTS from './lib/consts.js'
 const component = 'index'
@@ -11,7 +11,6 @@ if (!configValid) {
 import startFsEventWatcher from './lib/events.js'
 import * as auth from './lib/auth.js'
 import * as api from './lib/api.js'
-import { serializeError } from 'serialize-error'
 import { initScanner } from './lib/scan.js'
 import Alarm from './lib/alarm.js'
 

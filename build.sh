@@ -36,7 +36,7 @@ npm ci
 
 # Bundle
 printf "[BUILD_TASK] Bundling\n"
-npx esbuild index.js --bundle --platform=node --outfile=bundle.cjs
+npx --no -- esbuild index.js --bundle --platform=node --outfile=bundle.cjs
 check_exit_status "Bundling" 1
 
 # version=$(git describe --tags | sed 's/\(.*\)-.*/\1/')
@@ -47,7 +47,7 @@ printf "\n[BUILD_TASK] Using version string: $version\n"
 
 # Make binaries
 printf "\n[BUILD_TASK] Building binaries in $bin_dir\n"
-npx pkg -C gzip --public --public-packages=* --no-bytecode pkg.config.json
+npx --no -- pkg -C gzip --public --public-packages=* --no-bytecode pkg.config.json
 check_exit_status "Building Binaries" 2
 
 # Windows archive

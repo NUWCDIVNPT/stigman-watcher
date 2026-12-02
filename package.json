@@ -38,7 +38,7 @@
     "uuid": "^14.0.0",
     "minimatch": "^11.0.1",
     "glob": "^14.0.2",
-    "tar": "7.5.21"
+    "tar": "^8.0.5"
   },
   "devDependencies": {
     "@yao-pkg/pkg": "6.26.1",
