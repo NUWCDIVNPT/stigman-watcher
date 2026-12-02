@@ -10,7 +10,7 @@ A [STIG Manager](https://github.com/nuwcdivnpt/stig-manager) CLI client that wat
 The client is suitable for use as a service or daemon, as a scheduled task, in automated testing pipelines, or from the command line. Test result files discovered on the path and sub-paths are parsed and the parsed content is pushed to a timed cargo queue. If configured to do so, the queue worker creates new Assets as needed and updates STIG assignments. Reviews from the result files are then posted to the corresponding Asset.
 
 ## Requirements
-- Node.js 14+ and npm, if Watcher is run from source or as a global npm module
+- Node.js 24+ and npm, if Watcher is run from source or as a global npm module
 - An OIDC Provider supporting the Client Credentials Flow which issues tokens scoped for the STIG Manager API.
 - [STIG Manager API](https://github.com/nuwcdivnpt/stig-manager) with a Collection grant of "Manage" for the client
 

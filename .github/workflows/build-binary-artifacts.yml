@@ -10,6 +10,9 @@ on:
       - "lib/**"
       - "index.js"
       - "build.sh"
+      - "pkg.config.json"
+      - "package.json"
+      - "package-lock.json"
       - "nuwcdivnpt-bot.gpg.asc"
       - ".github/workflows/build-binary-artifacts.yml"
 jobs:
@@ -18,14 +21,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24.x"
+
       - name: run build script
         id: run_build_script
         run: ./build.sh
+
+      - name: Smoke test Linux binary with API offline
+        timeout-minutes: 10
+        run: |
+          # The binary must raise the offline alarm, retry, and shut down
+          output=$(WATCHER_CLIENT_SECRET=x ./bin/stigman-watcher-linuxstatic --mode scan --path /tmp --no-history-file --no-log-file \
+            --api http://localhost:54009/api --authority http://localhost:54008 \
+            --collection-id 1 --client-id smoke --retry-count 2 --retry-interval 2000 2>&1 || true)
+          echo "$output"
+          echo "$output" | grep -q "API connectivity maximum tries reached"
 
       - name: Import GPG Key
         id: import_gpg
@@ -65,7 +83,7 @@ jobs:
           fi
 
       - name: Upload Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always() 
         with:
           name: binary-artifacts

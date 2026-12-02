@@ -2,7 +2,7 @@
 
 # This file is used to build binaries on a Linux device. It is not tested elsewhere, yet.
 # Requires:
-# - Node.js and module "pkg" (npm install -g pkg)
+# - Node.js 22 or later (the binaries are built by the @yao-pkg/pkg devDependency)
 # - jq
 # - zip
 # - tar
@@ -33,11 +33,10 @@ rm -rf $dist_dir/*
 printf "[BUILD_TASK] Fetching node_modules\n"
 rm -rf ./node_modules
 npm ci
-npm install -g pkg
 
 # Bundle
 printf "[BUILD_TASK] Bundling\n"
-npx esbuild index.js --bundle --platform=node --outfile=bundle.cjs
+npx --no -- esbuild index.js --bundle --platform=node --outfile=bundle.cjs
 check_exit_status "Bundling" 1
 
 # version=$(git describe --tags | sed 's/\(.*\)-.*/\1/')
@@ -48,7 +47,7 @@ printf "\n[BUILD_TASK] Using version string: $version\n"
 
 # Make binaries
 printf "\n[BUILD_TASK] Building binaries in $bin_dir\n"
-pkg -C gzip --public --public-packages=* --no-bytecode pkg.config.json
+npx --no -- pkg -C gzip --public --public-packages=* --no-bytecode pkg.config.json
 check_exit_status "Building Binaries" 2
 
 # Windows archive
