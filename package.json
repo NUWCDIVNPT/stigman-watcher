@@ -19,7 +19,7 @@
     "node": ">=24"
   },
   "dependencies": {
-    "@nuwcdivnpt/stig-manager-client-modules": "^1.6.9",
+    "@nuwcdivnpt/stig-manager-client-modules": "^1.6.10",
     "better-queue": "^3.8.10",
     "chokidar": "^3.5.1",
     "commander": "^7.2.0",
